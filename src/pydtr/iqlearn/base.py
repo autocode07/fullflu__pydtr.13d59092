@@ -163,7 +163,8 @@ class IqLearnBase(object):
             if self.n_bs:
                 self.models[t] = np.array([None] * (self.n_bs))
 
-    def get_params(self) -> pd.DataFrame:
+    def get_params(self) ->pd.DataFrame:
+        """TODO: Implement this function"""
         # get estimated parameters
         params = pd.DataFrame()
         for t in reversed(range(self.n_stages)):
