@@ -8,7 +8,7 @@ import numpy as np
 from sklearn.utils import resample
 
 
-class IqLearnBase(object):
+class IqLearnBase():
     """
     Base class of iterative q learning
 
