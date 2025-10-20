@@ -149,10 +149,6 @@ class IqLearnBase(object):
     def _fit_model(self, X: pd.DataFrame, p_outcome: np.array, t: int, i: int) -> None:
         pass
 
-    @abstractmethod
-    def _fit_model_all_data(self, X: pd.DataFrame, p_outcome: np.array, t: int) -> None:
-        pass
-
     def _init_set(self) -> None:
         self.model_all = {}
         self.models = {}
