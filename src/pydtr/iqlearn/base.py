@@ -151,7 +151,15 @@ class IqLearnBase(object):
 
     @abstractmethod
     def _fit_model_all_data(self, X: pd.DataFrame, p_outcome: np.array, t: int) -> None:
-        pass
+        """Fit model for stage t using all data"""
+        # Get the model for this stage
+        model = self.model_info[t]["model"]
+    
+        # Fit the model with features X and pseudo-outcome p_outcome
+        model.fit(X, p_outcome)
+    
+        # Store the fitted model
+        self.model_all[t] = model
 
     def _init_set(self) -> None:
         self.model_all = {}
