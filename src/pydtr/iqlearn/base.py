@@ -161,7 +161,7 @@ class IqLearnBase(object):
             # self._check_model_type(self.model_info[t]["model"])
             self.model_all[t] = None
             if self.n_bs:
-                self.models[t] = np.array([None] * (self.n_bs))
+                self.models[t] = np.array((self.n_bs) * [None])
 
     def get_params(self) -> pd.DataFrame:
         # get estimated parameters
