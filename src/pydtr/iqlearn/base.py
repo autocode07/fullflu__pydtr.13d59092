@@ -93,14 +93,13 @@ class IqLearnBase(object):
         return max_val_df["val"].values + y.values
 
     @staticmethod
-    def _sample_bs(df: pd.DataFrame, size_bs: int = -1) -> pd.DataFrame:
+    def _sample_bs(df: pd.DataFrame, size_bs: int=-1) ->pd.DataFrame:
         """
         bootstrap sampling
         """
-        # bootstrap sampling
         if size_bs == -1:
-            size_bs = df.shape[0]
-        return resample(df, n_samples=size_bs)
+            size_bs = len(df)
+        return resample(df, n_samples=size_bs, replace=True)
 
     def fit(self, df: pd.DataFrame):
         """
