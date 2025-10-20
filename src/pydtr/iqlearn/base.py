@@ -147,7 +147,28 @@ class IqLearnBase(object):
 
     @abstractmethod
     def _fit_model(self, X: pd.DataFrame, p_outcome: np.array, t: int, i: int) -> None:
-        pass
+        """
+        Fit model for stage t and bootstrap iteration i
+    
+        Parameters
+        ----------
+        X : pd.DataFrame
+            Feature variables
+        p_outcome : np.array
+            Pseudo-outcomes (target values)
+        t : int
+            Stage number
+        i : int
+            Bootstrap iteration number
+        """
+        # Get the model for this stage
+        model = self.model_info[t]["model"]
+    
+        # Fit the model with features and pseudo-outcomes
+        model.fit(X, p_outcome)
+    
+        # Store the fitted model
+        self.models[t][i] = model
 
     @abstractmethod
     def _fit_model_all_data(self, X: pd.DataFrame, p_outcome: np.array, t: int) -> None:
